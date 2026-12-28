@@ -379,7 +379,7 @@ export default function ManimPage() {
     <>
       <Navbar />
 
-      <div className="manim-container" ref={containerRef}>
+      <div className="manim-workspace" ref={containerRef}>
         <div className="code-section" style={{ width: `${codePercent}%` }}>
           <div className="top-row-buttons" ref={toolbarRef}>
             {/* Left controls */}
@@ -394,7 +394,8 @@ export default function ManimPage() {
                     setExamplesOpen(false);
                   }}
                 >
-                  File ▼
+                  <span>File</span>
+                  <i className="fa-solid fa-caret-down nav-caret" />
                 </button>
 
                 {fileMenuOpen && (
@@ -483,7 +484,8 @@ export default function ManimPage() {
                     setFileMenuOpen(false);
                   }}
                 >
-                  Examples &#9662;
+                  <span>Examples</span>
+                  <i className="fa-solid fa-caret-down nav-caret" />
                 </button>
 
                 {examplesOpen && (
@@ -503,16 +505,28 @@ export default function ManimPage() {
                   </div>
                 )}
               </div>
-            </div>
 
-            <span className="current-project-name">
-              {currentCodeName || 'Unsaved Project'}
-            </span>
+              <span className="toolbar-divider" aria-hidden="true" />
+
+              <span className="project-status">
+                <span className="current-project-name">
+                  {currentCodeName || 'Unsaved Project'}
+                </span>
+                {!currentCodeName && (
+                  <span className="unsaved-dot" title="Unsaved project" />
+                )}
+              </span>
+            </div>
 
             {/* Right controls */}
             <div className="toolbar-group">
-              <button type="button" className="toolbar-btn" onClick={handleOpenShare}>
-                Share <i className="fa-solid fa-share-nodes" />
+              <button
+                type="button"
+                className="share-btn-ghost"
+                onClick={handleOpenShare}
+              >
+                <i className="fa-solid fa-share" />
+                <span>Share</span>
               </button>
               <button
                 type="button"
@@ -521,8 +535,8 @@ export default function ManimPage() {
                 disabled={isRunning}
                 onClick={handleRun}
               >
-                <i className="fas fa-play" />
-                RUN
+                <i className="fa-regular fa-circle-play" />
+                <span>RUN</span>
               </button>
             </div>
           </div>
@@ -543,38 +557,41 @@ export default function ManimPage() {
         />
 
         <div className="media-section">
-          {errorMessage && <div className="error-message">{errorMessage}</div>}
+          <div className="media-viewport">
+            {errorMessage && <div className="error-message">{errorMessage}</div>}
 
-          {showPlaceholder && !isRunning && !resultMedia && !errorMessage && (
-            <img src="/img/placeholder.png" alt="Manim preview placeholder" />
-          )}
+            {showPlaceholder && !isRunning && !resultMedia && !errorMessage && (
+              <img
+                src="/img/placeholder.png"
+                alt="Manim preview placeholder"
+                className="media-placeholder-img"
+              />
+            )}
 
-          {isRunning && <div className="spinner" />}
-          {statusMessage && <div className="status-box">{statusMessage}</div>}
+            {isRunning && <div className="spinner" />}
+            {statusMessage && <div className="status-box">{statusMessage}</div>}
 
-          {resultMedia?.type === 'video' && (
-            <>
+            {resultMedia?.type === 'video' && (
               <video controls key={resultMedia.url}>
                 <source src={resultMedia.url} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
-              <a href={resultMedia.downloadUrl} className="download-btn" download>
-                Download
-              </a>
-            </>
-          )}
+            )}
 
-          {resultMedia?.type === 'image' && (
-            <>
+            {resultMedia?.type === 'image' && (
               <img src={resultMedia.url} alt="Rendered Manim output" />
-              <a href={resultMedia.downloadUrl} className="download-btn" download>
-                Download
-              </a>
-            </>
-          )}
+            )}
 
-          {resultMedia?.type === 'none' && !isRunning && !statusMessage && (
-            <p>No output available</p>
+            {resultMedia?.type === 'none' && !isRunning && !statusMessage && (
+              <p className="status-box">No output available</p>
+            )}
+          </div>
+
+          {(resultMedia?.type === 'video' || resultMedia?.type === 'image') && (
+            <a href={resultMedia.downloadUrl} className="download-btn" download>
+              <i className="fa-solid fa-download" />
+              <span>Download</span>
+            </a>
           )}
         </div>
       </div>

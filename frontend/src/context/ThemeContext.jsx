@@ -3,10 +3,10 @@ import { createContext, useContext, useState } from 'react';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [editorTheme, setEditorTheme] = useState('monokai');
+  const [editorTheme, setEditorTheme] = useState('runwith-dark');
 
   const toggleEditorTheme = () => {
-    setEditorTheme((prev) => (prev === 'monokai' ? 'eclipse' : 'monokai'));
+    setEditorTheme((prev) => (prev === 'runwith-dark' ? 'eclipse' : 'runwith-dark'));
   };
 
   return (

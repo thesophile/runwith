@@ -12,7 +12,12 @@ import 'codemirror/addon/search/search';
 import 'codemirror/addon/hint/show-hint.css';
 import 'codemirror/addon/hint/show-hint';
 
-export default function CodeEditor({ value, onChange, theme = 'monokai', editorRef }) {
+export default function CodeEditor({
+  value,
+  onChange,
+  theme = 'runwith-dark',
+  editorRef,
+}) {
   const containerRef = useRef(null);
   const cmRef = useRef(null);
   const onChangeRef = useRef(onChange);

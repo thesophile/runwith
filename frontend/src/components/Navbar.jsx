@@ -3,6 +3,36 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
+function BrandLogo() {
+  return (
+    <svg
+      className="brand-logo"
+      viewBox="0 0 42 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Offset inverted-V / caret behind */}
+      <path
+        d="M16 28L26.5 6L37 28"
+        stroke="#cbd5e1"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Translucent green triangle in front */}
+      <path
+        d="M4 28L15 6L26 28H4Z"
+        fill="#54c39b"
+        fillOpacity="0.28"
+        stroke="#54c39b"
+        strokeWidth="2.8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const { user, isAuthenticated, logout, deleteAccount } = useAuth();
   const { editorTheme, toggleEditorTheme } = useTheme();
@@ -60,14 +90,13 @@ export default function Navbar() {
     <header>
       <nav className="app-nav" ref={navRef}>
         <div className="nav-left">
-          <h1>
-            <Link to="/">runwith</Link>
-          </h1>
-          <h1>
-            <Link to="/manim">
-              MANIM<sup>β</sup>
-            </Link>
-          </h1>
+          <Link to="/" className="brand-link">
+            <BrandLogo />
+            <span className="brand-wordmark">runwith</span>
+          </Link>
+          <Link to="/manim" className="brand-product">
+            MANIM<sup>β</sup>
+          </Link>
         </div>
 
         <div className="nav-right">
@@ -78,7 +107,9 @@ export default function Navbar() {
                 className="dropdown-btn"
                 onClick={toggleMenu('docs')}
               >
-                <i className="fa-regular fa-circle-question" /> Docs &#9662;
+                <i className="fa-solid fa-book-open nav-icon" />
+                <span>Docs</span>
+                <i className="fa-solid fa-chevron-down nav-caret" />
               </button>
               <div className={`dropdown-menu ${openMenu === 'docs' ? 'show' : ''}`}>
                 <div className="dropdown-menu-item">
@@ -93,7 +124,7 @@ export default function Navbar() {
                 </div>
                 <div className="dropdown-menu-item">
                   <Link to="/contact" onClick={() => setOpenMenu(null)}>
-                    Contact
+                    <i className="fa-regular fa-envelope" /> Contact
                   </Link>
                 </div>
                 <div className="dropdown-menu-item">
@@ -103,7 +134,7 @@ export default function Navbar() {
                     rel="noreferrer"
                     title="Go to Github"
                   >
-                    View Source Code
+                    <i className="fa-brands fa-github" /> View Source Code
                   </a>
                 </div>
               </div>
@@ -115,12 +146,12 @@ export default function Navbar() {
                 className="dropdown-btn"
                 onClick={toggleMenu('settings')}
               >
-                <i className="fa-solid fa-gear" />
-                <span className="dropdown-label">Settings</span>
+                <i className="fa-solid fa-gear nav-icon" />
+                <span>Settings</span>
               </button>
               <div className={`dropdown-menu ${openMenu === 'settings' ? 'show' : ''}`}>
                 <div className="dropdown-menu-item">
-                  <span>Editor Theme</span>
+                  <span>Light Editor</span>
                   <label className="theme-toggle" title="Toggle editor theme">
                     <input
                       type="checkbox"
@@ -145,12 +176,14 @@ export default function Navbar() {
             </div>
 
             <a
+              className="nav-link-item"
               href="https://ko-fi.com/abhinavbabu"
               target="_blank"
               rel="noreferrer"
               title="Sorry, but I am broke."
             >
-              <i className="fa-solid fa-heart" /> Donate
+              <i className="fa-regular fa-heart nav-icon" />
+              <span>Donate</span>
             </a>
 
             <div className="dropdown">
@@ -159,8 +192,9 @@ export default function Navbar() {
                 className="dropbtn"
                 onClick={toggleMenu('account')}
               >
-                <i className="fa-solid fa-user" />
-                <span>{isAuthenticated ? user.username : 'Account'} &#9662;</span>
+                <i className="fa-regular fa-circle-user nav-icon" />
+                <span>{isAuthenticated ? user.username : 'Account'}</span>
+                <i className="fa-solid fa-chevron-down nav-caret" />
               </button>
               <div
                 className={`dropdown-account-content ${
