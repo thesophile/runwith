@@ -23,6 +23,8 @@ from core import views as home_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/', include('accounts.api_urls')),
+    path('api/manim/', include('manim.api_urls')),
     path('', home_view.index, name='home'),
     path('manim/', include('manim.urls')),
     path('', include('accounts.urls')),
